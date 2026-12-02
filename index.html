@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="TRAM English: clases de inglés en línea personalizadas, individuales o grupales, para todas las edades. Planes mensuales de 2 clases por semana. Agenda tu diagnóstico de cortesía.">
+<link rel="icon" href="logo.webp" type="image/webp">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}html{scroll-behavior:smooth}</style>
+<title>TRAM English</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: banda de portada en tinta azul, secciones claras de una columna ancha, agenda en dos paneles, chatbot flotante abajo a la derecha */
+:root{
+  --bg:#F6F3E9; --surface:#FFFDF7; --ink:#1E4A7B; --fg:#1B2A3D; --muted:#5B6676;
+  --line:#E3DDCC; --accent:#36A7A1; --accent-ink:#0B2A33; --teal:#1C7C77; --teal-soft:#DCEFEC;
+  --hero-bg:#1E4A7B; --hero-fg:#F6F3E9; --hero-muted:#C2D1E2; --ok:#1E8A5A;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"Figtree", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --r:14px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0D1B2C; --surface:#15263B; --ink:#E9EEF5; --fg:#E4E9F0; --muted:#9DADC0;
+  --line:#26405C; --accent:#3DBDB5; --accent-ink:#06231F; --teal:#5CCFC6; --teal-soft:#123634;
+  --hero-bg:#0A1626; --hero-fg:#F6F3E9; --hero-muted:#9DADC0; --ok:#4CC28C; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0D1B2C; --surface:#15263B; --ink:#E9EEF5; --fg:#E4E9F0; --muted:#9DADC0;
+  --line:#26405C; --accent:#3DBDB5; --accent-ink:#06231F; --teal:#5CCFC6; --teal-soft:#123634;
+  --hero-bg:#0A1626; --hero-fg:#F6F3E9; --hero-muted:#9DADC0; --ok:#4CC28C; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6}
+h1,h2,h3{font-family:var(--display);color:var(--ink);line-height:1.12;text-wrap:balance;margin:0}
+p{margin:0}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+.btn{display:inline-flex;align-items:center;gap:.5rem;font:600 1rem var(--body);padding:.8rem 1.3rem;border-radius:999px;border:2px solid transparent;cursor:pointer;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--accent);color:var(--accent-ink)}
+.btn-ghost{border-color:currentColor;color:inherit;background:transparent}
+
+/* Nav + hero */
+.hero{background:var(--hero-bg);color:var(--hero-fg);margin-top:calc(-1 * env(safe-area-inset-top, 0px));padding-top:env(safe-area-inset-top, 0px)}
+nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-block:1.2rem;flex-wrap:wrap}
+.logo{font:800 1.4rem var(--display);letter-spacing:.02em;color:var(--hero-fg);text-decoration:none;display:flex;align-items:center;gap:.55rem}
+.logo-img{width:52px;height:52px;border-radius:50%;display:block}
+.hero-logo{width:clamp(120px,18vw,168px);height:auto;border-radius:50%;display:block;margin-bottom:1.4rem;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.navlinks{display:flex;gap:1.3rem;flex-wrap:wrap}
+.navlinks a{color:var(--hero-muted);text-decoration:none;font-weight:500}
+.navlinks a:hover{color:var(--hero-fg)}
+.hero-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:3rem;align-items:center;padding-block:3rem 4rem}
+.hero h1{color:var(--hero-fg);font-size:clamp(2.2rem,5.2vw,3.7rem);font-weight:800}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero-lead{color:var(--hero-muted);font-size:1.15rem;margin-top:1.1rem;max-width:34rem}
+.hero-ctas{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.8rem}
+.plan-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:var(--r);padding:1.6rem}
+.plan-card .eyebrow{color:var(--accent)}
+.equation{display:flex;align-items:baseline;flex-wrap:wrap;gap:.4rem .7rem;margin-top:.9rem;font-family:var(--display)}
+.equation b{font-size:2.4rem;font-weight:800;color:var(--hero-fg);font-variant-numeric:tabular-nums}
+.equation span{color:var(--hero-muted);font-size:.95rem}
+.equation .op{font-size:1.5rem;color:var(--accent)}
+.plan-card p{color:var(--hero-muted);margin-top:1rem;font-size:.95rem}
+
+section{padding-block:4.5rem}
+.sec-head{max-width:40rem;display:grid;gap:.6rem;margin-bottom:2.2rem}
+.sec-head h2{font-size:clamp(1.7rem,3.4vw,2.4rem)}
+.sec-head p{color:var(--muted)}
+
+/* Modalidades */
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.mode{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:1.5rem;display:flex;flex-direction:column;gap:.7rem}
+.mode h3{font-size:1.3rem}
+.mode .price{font:700 1.6rem var(--display);color:var(--ink);font-variant-numeric:tabular-nums}
+.mode .price small{font:500 .85rem var(--body);color:var(--muted)}
+.mode ul{margin:0;padding-left:1.1rem;color:var(--muted);display:grid;gap:.3rem}
+.mode.featured{border:2px solid var(--accent)}
+.tag{align-self:flex-start;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--teal-soft);color:var(--teal);padding:.25rem .6rem;border-radius:999px}
+.note{font-size:.85rem;color:var(--muted);margin-top:1rem}
+
+/* Método + niveles */
+.method{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.steps{display:grid;gap:1.1rem;margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{display:grid;grid-template-columns:2.4rem 1fr;gap:.8rem;counter-increment:s}
+.steps li::before{content:counter(s);width:2.4rem;height:2.4rem;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:700 1rem var(--display)}
+.steps h3{font-size:1.08rem;margin-bottom:.15rem}
+.steps p{color:var(--muted);font-size:.95rem}
+.cefr{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:1.5rem}
+.cefr h3{font-size:1.1rem}
+.cefr p{color:var(--muted);font-size:.92rem;margin-top:.3rem}
+.levels{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:1.2rem;align-items:end}
+.levels div{border-radius:6px 6px 0 0;background:var(--teal-soft);color:var(--teal);font:700 .9rem var(--display);display:grid;place-items:end center;padding-bottom:.4rem}
+.levels div:nth-child(1){height:40px}.levels div:nth-child(2){height:56px}.levels div:nth-child(3){height:72px}
+.levels div:nth-child(4){height:88px;background:var(--accent);color:var(--accent-ink)}.levels div:nth-child(5){height:104px}.levels div:nth-child(6){height:120px}
+.levels-cap{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);margin-top:.5rem}
+.profiles{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.2rem}
+.profiles span{border:1px solid var(--line);border-radius:999px;padding:.3rem .8rem;font-size:.88rem;background:var(--surface)}
+
+/* Sobre */
+.about{display:grid;grid-template-columns:auto 1fr;gap:2rem;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:2rem}
+.avatar{width:120px;height:120px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:800 2.6rem var(--display)}
+.about h3{font-size:1.5rem}
+.about p{color:var(--muted);margin-top:.5rem;max-width:44rem}
+.creds{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.creds span{background:var(--teal-soft);color:var(--teal);font-weight:600;font-size:.85rem;padding:.3rem .75rem;border-radius:8px}
+
+/* Agenda */
+.booking{display:grid;grid-template-columns:1.1fr 1fr;gap:1.5rem;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:1.5rem;min-width:0}
+.panel h3{font-size:1.15rem;margin-bottom:.2rem}
+.panel .sub{color:var(--muted);font-size:.9rem;margin-bottom:1rem}
+.days{display:flex;gap:.5rem;overflow-x:auto;padding-bottom:.4rem;scroll-snap-type:x mandatory}
+.day{flex:0 0 auto;scroll-snap-align:start;width:64px;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:10px;padding:.5rem .3rem;text-align:center;cursor:pointer;font:500 .8rem var(--body)}
+.day b{display:block;font:700 1.25rem var(--display);font-variant-numeric:tabular-nums}
+.day[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:.5rem;margin-top:1rem}
+.slot{border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:8px;padding:.55rem;font:600 .92rem var(--body);cursor:pointer;font-variant-numeric:tabular-nums}
+.slot[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.chosen{margin-top:1rem;font-size:.92rem;color:var(--muted)}
+.chosen b{color:var(--ink)}
+form{display:grid;gap:.9rem}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+label{display:grid;gap:.3rem;font-weight:600;font-size:.9rem;color:var(--ink)}
+input,select,textarea{font:400 .98rem var(--body);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:.65rem .75rem;width:100%}
+textarea{min-height:80px;resize:vertical}
+.form-msg{font-size:.9rem;color:var(--muted)}
+.form-msg.err{color:#C0392B}
+.success{border:2px solid var(--ok);border-radius:var(--r);padding:1.2rem;display:grid;gap:.7rem}
+.success h3{color:var(--ok)}
+.success pre{white-space:pre-wrap;font:400 .88rem var(--body);background:var(--bg);border-radius:8px;padding:.8rem;margin:0;color:var(--fg)}
+.success .acts{display:flex;gap:.6rem;flex-wrap:wrap}
+
+/* Empresas: próximamente */
+.soon{background:var(--hero-bg);border-radius:var(--r);padding:clamp(3rem,8vw,5.5rem) 1.5rem;text-align:center;display:grid;gap:.8rem}
+.soon .eyebrow{color:var(--accent)}
+.soon h2{color:var(--hero-fg);font-size:clamp(2.6rem,9vw,5.5rem);font-weight:800;letter-spacing:-.01em}
+
+/* FAQ */
+.faq{display:grid;gap:.6rem;max-width:48rem}
+details{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1rem 1.2rem}
+summary{cursor:pointer;font-weight:600;color:var(--ink)}
+details p{color:var(--muted);margin-top:.5rem}
+
+footer{background:var(--hero-bg);color:var(--hero-muted);padding-block:2.5rem}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+footer a{color:var(--hero-fg)}
+
+/* Chatbot */
+.chat-fab{position:fixed;right:calc(18px + env(safe-area-inset-right, 0px));bottom:calc(18px + env(safe-area-inset-bottom, 0px));z-index:50;background:var(--accent);color:var(--accent-ink);border:none;border-radius:999px;padding:.85rem 1.2rem;font:700 1rem var(--body);box-shadow:0 8px 24px rgba(0,0,0,.25);cursor:pointer;display:flex;align-items:center;gap:.5rem}
+.chat{position:fixed;right:calc(18px + env(safe-area-inset-right, 0px));bottom:calc(84px + env(safe-area-inset-bottom, 0px));z-index:50;width:min(370px,calc(100vw - 36px));height:min(520px,calc(100vh - 120px));background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 40px rgba(0,0,0,.28);display:flex;flex-direction:column;overflow:hidden}
+.chat[hidden]{display:none}
+.chat-head{background:var(--hero-bg);color:var(--hero-fg);padding:.9rem 1rem;display:flex;justify-content:space-between;align-items:center}
+.chat-head b{font-family:var(--display)}
+.chat-head small{display:block;color:var(--hero-muted);font-size:.78rem}
+.chat-head button{background:none;border:none;color:var(--hero-fg);font-size:1.4rem;cursor:pointer;line-height:1}
+.chat-log{flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.6rem}
+.msg{max-width:85%;padding:.6rem .85rem;border-radius:14px;font-size:.93rem;line-height:1.45}
+.msg.bot{background:var(--bg);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
+.msg.me{background:var(--ink);color:var(--bg);align-self:flex-end;border-bottom-right-radius:4px}
+.msg a{font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;padding:0 1rem .6rem}
+.chips button{border:1px solid var(--teal);color:var(--teal);background:transparent;border-radius:999px;padding:.3rem .7rem;font:600 .8rem var(--body);cursor:pointer}
+.chat-in{display:flex;gap:.4rem;border-top:1px solid var(--line);padding:.6rem}
+.chat-in input{flex:1}
+.chat-in button{background:var(--accent);color:var(--accent-ink);border:none;border-radius:9px;padding:0 .9rem;font-weight:700;cursor:pointer}
+
+@media (max-width:820px){
+  .hero-grid,.method,.booking{grid-template-columns:1fr}
+  .modes{grid-template-columns:1fr}
+  .about{grid-template-columns:1fr;text-align:left}
+  .navlinks{display:none}
+  section{padding-block:3.2rem}
+}
+@media (max-width:480px){.row2{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <nav>
+      <a class="logo" href="#inicio"><img class="logo-img" src="logo.webp" alt="" width="52" height="52">TRAM English</a>
+      <div class="navlinks">
+        <a href="#planes">Planes</a><a href="#metodo">Método</a><a href="#nosotros">Nosotros</a><a href="#agenda">Agenda</a><a href="#empresas">Empresas</a><a href="#faq">Preguntas</a>
+      </div>
+    </nav>
+    <div class="hero-grid" id="inicio">
+      <div>
+        <img class="hero-logo" src="logo.webp" alt="Logo de TRAM, clases de inglés" width="168" height="168">
+        <h1>Inglés hecho <em>a tu medida</em>, en línea y desde donde estés</h1>
+        <p class="hero-lead">Clases intensivas y personalizadas, individuales o en grupo, con material y metodología adaptados a tu edad, tu nivel y lo que quieres lograr.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#agenda">Agenda tu diagnóstico de cortesía</a>
+          <a class="btn btn-ghost" id="hero-wa" href="#" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+        </div>
+      </div>
+      <aside class="plan-card" aria-label="Plan mensual">
+        <div class="eyebrow">Plan mensual</div>
+        <div class="equation">
+          <b>2</b><span>clases por semana</span><span class="op">×</span>
+          <b>2 h</b><span>cada una</span><span class="op">=</span>
+          <b>16 h</b><span>de inglés al mes</span>
+        </div>
+        <p>Clases en línea de 5 a 7 pm o de 7 a 9 pm. Los dos días, de lunes a jueves, los acordamos contigo.</p>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="planes">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Planes</div>
+      <h2>Elige cómo quieres aprender</h2>
+      <p>Todos los planes son mensuales: 8 clases de 2 horas, 16 horas en total. Cambia de modalidad al terminar tu mes si lo necesitas.</p>
+    </div>
+    <div class="modes">
+      <article class="mode featured">
+        <span class="tag">1 a 1</span>
+        <h3>Individual</h3>
+        <div class="price">$3,200 <small>MXN / mes</small></div>
+        <ul><li>$200 MXN por hora</li><li>Clases 100% enfocadas en ti</li><li>Ritmo y temas según tu objetivo</li></ul>
+      </article>
+      <article class="mode">
+        <span class="tag">10% menos</span>
+        <h3>Grupal</h3>
+        <div class="price">$2,880 <small>MXN / persona / mes</small></div>
+        <ul><li>$180 MXN por hora</li><li>Más conversación y práctica</li><li>Sujeto a disponibilidad de grupo</li></ul>
+      </article>
+      <article class="mode">
+        <span class="tag">Personas morales</span>
+        <h3>Empresas</h3>
+        <div class="price">Próximamente</div>
+        <ul><li>Capacitación en inglés para tu equipo de trabajo</li></ul>
+        <a class="btn btn-ghost" href="#empresas" style="align-self:flex-start;margin-top:auto">Ver sección Empresas</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="metodo" style="padding-top:0">
+  <div class="wrap method">
+    <div>
+      <div class="sec-head" style="margin-bottom:1.5rem">
+        <div class="eyebrow">Método</div>
+        <h2>Primero te conocemos, luego diseñamos tus clases</h2>
+      </div>
+      <ol class="steps">
+        <li><div><h3>Sesión de diagnóstico de cortesía</h3><p>Sin costo, para conocer tu nivel, tu objetivo y tu disponibilidad.</p></div></li>
+        <li><div><h3>Plan a tu medida</h3><p>Elegimos material y metodología según tu perfil: escolar, profesional, viajes, exámenes o conversación.</p></div></li>
+        <li><div><h3>Clases y seguimiento</h3><p>Dos clases por semana y una revisión de avance al cerrar cada mes.</p></div></li>
+      </ol>
+    </div>
+    <div class="cefr">
+      <h3>Avanza por niveles reconocidos</h3>
+      <p>Trabajamos con el Marco Común Europeo de Referencia (MCER), el mismo que usan los exámenes de Cambridge.</p>
+      <div class="levels" aria-label="Niveles del MCER de A1 a C2">
+        <div>A1</div><div>A2</div><div>B1</div><div>B2</div><div>C1</div><div>C2</div>
+      </div>
+      <div class="levels-cap"><span>Principiante</span><span>Intermedio</span><span>Avanzado</span></div>
+      <div class="profiles" aria-label="Perfiles que atendemos">
+        <span>Niños</span><span>Adolescentes</span><span>Universitarios</span><span>Adultos</span><span>Profesionistas</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="nosotros" style="padding-top:0">
+  <div class="wrap">
+    <div class="about">
+      <div class="avatar" aria-hidden="true">R</div>
+      <div>
+        <div class="eyebrow">Quién te enseña</div>
+        <h3>Ramses, fundador de TRAM English</h3>
+        <p>Docente de inglés con experiencia frente a grupo en la Universidad Autónoma del Estado de Hidalgo. Creé TRAM English para dar clases más cercanas, donde el material se adapta a la persona y no al revés.</p>
+        <div class="creds"><span>Cambridge B2 First (FCE)</span><span>Experiencia docente en la UAEH</span><span>Clases en línea desde Pachuca, Hidalgo</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="agenda" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Agenda</div>
+      <h2>Agenda tu sesión de diagnóstico</h2>
+      <p>Es de cortesía, sin costo. Elige un día y un horario, te confirmamos por WhatsApp y ahí mismo armamos tu plan.</p>
+    </div>
+    <div class="booking">
+      <div class="panel">
+        <h3>1. Elige día y hora</h3>
+        <p class="sub">De lunes a jueves, a las 5 pm o a las 7 pm. ¿Necesitas otro día? Escríbenos por WhatsApp.</p>
+        <div class="days" id="days" role="group" aria-label="Días disponibles"></div>
+        <div class="slots" id="slots" role="group" aria-label="Horarios disponibles"></div>
+        <p class="chosen" id="chosen">Aún no eliges horario.</p>
+      </div>
+      <div class="panel" id="form-panel">
+        <h3>2. Cuéntanos de ti</h3>
+        <p class="sub">Con esto preparamos tu sesión.</p>
+        <form id="book" novalidate>
+          <div class="row2">
+            <label for="f-name">Nombre<input id="f-name" name="name" autocomplete="name" value="Mariana López"></label>
+            <label for="f-phone">WhatsApp<input id="f-phone" name="phone" inputmode="tel" autocomplete="tel" value="771 123 4567"></label>
+          </div>
+          <div class="row2">
+            <label for="f-mode">Modalidad
+              <select id="f-mode" name="mode"><option>Individual</option><option>Grupal</option></select>
+            </label>
+            <label for="f-profile">Perfil
+              <select id="f-profile" name="profile"><option>Niño/a</option><option>Adolescente</option><option selected>Adulto</option></select>
+            </label>
+          </div>
+          <div class="row2">
+            <label for="f-level">Nivel aproximado
+              <select id="f-level" name="level"><option>No sé</option><option>Principiante (A1–A2)</option><option selected>Intermedio (B1–B2)</option><option>Avanzado (C1–C2)</option></select>
+            </label>
+            <label for="f-where">Horario de clases que prefieres
+              <select id="f-where" name="where"><option>5 a 7 pm</option><option selected>7 a 9 pm</option></select>
+            </label>
+          </div>
+          <label for="f-goal">¿Para qué quieres aprender inglés?
+            <textarea id="f-goal" name="goal">Necesito hablar con clientes en inglés en mi trabajo.</textarea>
+          </label>
+          <button class="btn btn-primary" type="submit">Solicitar cita</button>
+          <p class="form-msg" id="form-msg" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="empresas" style="padding-top:0">
+  <div class="wrap">
+    <div class="soon">
+      <div class="eyebrow">Empresas</div>
+      <h2>Próximamente</h2>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Preguntas frecuentes</div>
+      <h2>Lo que más nos preguntan</h2>
+    </div>
+    <div class="faq" id="faq-list"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div style="display:flex;gap:.8rem;align-items:center"><img class="logo-img" src="logo.webp" alt="" width="52" height="52"><div><b style="color:var(--hero-fg);font-family:var(--display)">TRAM English</b><br>Clases en línea desde Pachuca, Hidalgo</div></div>
+    <div>Instagram: <a href="https://www.instagram.com/tram_english/" target="_blank" rel="noopener">@tram_english</a><br>WhatsApp: <span id="foot-wa"></span></div>
+  </div>
+</footer>
+
+<button class="chat-fab" id="chat-fab" aria-expanded="false" aria-controls="chat">💬 ¿Dudas? Pregúntame</button>
+<div class="chat" id="chat" hidden role="dialog" aria-label="Asistente de TRAM English">
+  <div class="chat-head"><div><b>Asistente TRAM</b><small>Respuestas automáticas</small></div><button id="chat-close" aria-label="Cerrar chat">×</button></div>
+  <div class="chat-log" id="chat-log" aria-live="polite"></div>
+  <div class="chips" id="chips"></div>
+  <form class="chat-in" id="chat-form"><input id="chat-text" placeholder="Escribe tu pregunta…" autocomplete="off" aria-label="Tu pregunta"><button type="submit">Enviar</button></form>
+</div>
+
+<script>
+/* ====== CONFIGURACIÓN: edita aquí ====== */
+const WHATSAPP = "527711191068";            // tu número con 52 + 10 dígitos, sin espacios
+const WHATSAPP_VISIBLE = "771 119 1068";    // como se muestra en la página
+const PRECIO_IND = "$3,200 MXN al mes ($200 la hora)", PRECIO_GRP = "$2,880 MXN por persona al mes ($180 la hora)";
+const HORARIO = ["17:00","19:00"];          // horas de inicio de la sesión de diagnóstico
+const DIAS_ABIERTOS = [1,2,3,4];            // 1 = lunes ... 4 = jueves
+/* ======================================= */
+
+const waLink = (txt) => "https://wa.me/" + WHATSAPP + (txt ? "?text=" + encodeURIComponent(txt) : "");
+document.getElementById("hero-wa").href = waLink("Hola, me interesan las clases de inglés de TRAM English.");
+document.getElementById("foot-wa").textContent = WHATSAPP_VISIBLE;
+
+/* ---- Agenda ---- */
+const DOW = ["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"];
+const MES = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+const DIAS_LARGO = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+let selDay = null, selHour = null;
+const daysEl = document.getElementById("days"), slotsEl = document.getElementById("slots"), chosenEl = document.getElementById("chosen");
+const days = [];
+for (let i = 1; days.length < 8; i++) { const d = new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate()+i); if (DIAS_ABIERTOS.includes(d.getDay())) days.push(d); }
+function fmtDay(d){ return DIAS_LARGO[d.getDay()] + " " + d.getDate() + " de " + MES[d.getMonth()]; }
+function renderDays(){
+  daysEl.innerHTML = "";
+  days.forEach((d, i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "day"; b.id = "day-" + i;
+    b.setAttribute("aria-pressed", selDay === i ? "true" : "false");
+    b.innerHTML = DOW[d.getDay()] + "<b>" + d.getDate() + "</b>" + MES[d.getMonth()];
+    b.onclick = () => { selDay = i; selHour = null; renderDays(); renderSlots(); };
+    daysEl.appendChild(b);
+  });
+}
+function renderSlots(){
+  slotsEl.innerHTML = "";
+  if (selDay === null) { chosenEl.textContent = "Aún no eliges horario."; return; }
+  const d = days[selDay];
+  HORARIO.forEach(label => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "slot"; b.textContent = label;
+    b.setAttribute("aria-pressed", selHour === label ? "true" : "false");
+    b.onclick = () => { selHour = label; renderSlots(); };
+    slotsEl.appendChild(b);
+  });
+  chosenEl.innerHTML = selHour ? "Elegiste: <b>" + fmtDay(d) + " a las " + selHour + " h</b>" : "Ahora elige un horario para el " + fmtDay(d) + ".";
+}
+selDay = 0; selHour = "19:00"; renderDays(); renderSlots();
+
+document.getElementById("book").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const f = e.target, msg = document.getElementById("form-msg");
+  const name = f.name.value.trim(), phone = f.phone.value.trim();
+  if (!selHour) { msg.className = "form-msg err"; msg.textContent = "Elige un día y un horario en el paso 1."; return; }
+  if (!name || phone.replace(/\D/g,"").length < 10) { msg.className = "form-msg err"; msg.textContent = "Escribe tu nombre y un WhatsApp de 10 dígitos."; return; }
+  const text = "Hola, quiero agendar mi sesión de diagnóstico en TRAM English.\n" +
+    "Nombre: " + name + "\nWhatsApp: " + phone +
+    "\nFecha: " + fmtDay(days[selDay]) + ", " + selHour + " h" +
+    "\nModalidad: " + f.mode.value + " (en línea)" + "\nHorario de clases preferido: " + f.where.value +
+    "\nPerfil: " + f.profile.value + "\nNivel: " + f.level.value +
+    "\nObjetivo: " + (f.goal.value.trim() || "Por platicar");
+  const panel = document.getElementById("form-panel");
+  panel.innerHTML = "";
+  const box = document.createElement("div"); box.className = "success";
+  box.innerHTML = '<h3>Ya casi está</h3><p>Envía este mensaje por WhatsApp para confirmar tu cita. Te respondemos el mismo día.</p>';
+  const pre = document.createElement("pre"); pre.textContent = text; box.appendChild(pre);
+  const acts = document.createElement("div"); acts.className = "acts";
+  const a = document.createElement("a"); a.className = "btn btn-primary"; a.href = waLink(text); a.target = "_blank"; a.rel = "noopener"; a.textContent = "Enviar por WhatsApp";
+  const c = document.createElement("button"); c.type = "button"; c.className = "btn btn-ghost"; c.textContent = "Copiar mensaje";
+  c.onclick = () => { navigator.clipboard.writeText(text).then(() => c.textContent = "Copiado", () => { const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }); };
+  acts.append(a, c); box.appendChild(acts); panel.appendChild(box);
+});
+
+/* ---- Base de conocimiento (FAQ + chatbot) ---- */
+const KB = [
+  { q:"¿Cuánto cuestan las clases?", k:["precio","costo","cuesta","cuanto","cobran","tarifa","mensualidad"],
+    a:"El plan individual cuesta " + PRECIO_IND + " y el grupal " + PRECIO_GRP + ". Cada plan incluye 8 clases de 2 horas al mes." },
+  { q:"¿Cómo funciona el plan mensual?", k:["plan","mes","mensual","semana","horas","duracion","dura","clases","intensivo"],
+    a:"Cada plan dura un mes: 2 clases intensivas por semana de 2 horas cada una, en total 8 clases y 16 horas. Al cierre del mes revisamos tu avance." },
+  { q:"¿Qué diferencia hay entre individual y grupal?", k:["individual","grupal","grupo","personas","solo","pareja","amigos"],
+    a:"En individual la clase es solo para ti y avanza a tu ritmo. La grupal es 10% más barata, tiene más práctica de conversación y se abre cuando hay disponibilidad de grupo." },
+  { q:"¿Dan capacitación a empresas?", k:["empresa","empresas","negocio","trabajadores","empleados","capacitacion","corporativo","factura","moral","dc3","dc-3"],
+    a:"Muy pronto tendremos capacitación en inglés para empresas. Si te interesa, escríbenos por WhatsApp y te avisamos en cuanto esté disponible." },
+  { q:"¿Para qué edades son las clases?", k:["edad","niño","niños","niña","hijo","hija","adolescente","adulto","mayor","años"],
+    a:"Para todas las edades: niños, adolescentes, universitarios y adultos. El material y la forma de dar clase cambian según la edad y el objetivo." },
+  { q:"¿Necesito saber mi nivel antes de empezar?", k:["nivel","examen","diagnostico","basico","principiante","intermedio","avanzado","prueba","muestra","gratis","cortesia"],
+    a:"No. Empezamos con una sesión de diagnóstico de cortesía, sin costo, para conocer tu nivel (de A1 a C2) y tu objetivo. Puedes agendarla en la sección Agenda." },
+  { q:"¿Las clases son en línea o presenciales?", k:["linea","online","zoom","meet","presencial","donde","ubicacion","direccion","pachuca","lugar"],
+    a:"Todas las clases son en línea, así que puedes tomarlas desde cualquier lugar." },
+  { q:"¿Qué horarios tienen?", k:["horario","horarios","hora","dias","tarde","noche","sabado","domingo","fin de semana","viernes"],
+    a:"Hay dos horarios: de 5 a 7 pm o de 7 a 9 pm. Las clases son de lunes a jueves y los dos días los acordamos contigo según tu disponibilidad. Si necesitas otro día, escríbenos por WhatsApp y lo revisamos." },
+  { q:"¿Qué material usan?", k:["material","libro","libros","metodologia","metodo","como enseñan"],
+    a:"El material lo preparamos según tu perfil y objetivo: inglés para el trabajo, para la escuela, para viajar, para un examen o para conversar. No tienes que comprar libros aparte." },
+  { q:"¿Preparan para exámenes como Cambridge o TOEFL?", k:["certificacion","certificado","toefl","cambridge","fce","first","ielts","toeic","titulacion","constancia"],
+    a:"Sí, podemos enfocar tus clases en preparar un examen como Cambridge, TOEFL o el de titulación de tu universidad. Cuéntanos cuál en tu sesión de diagnóstico." },
+  { q:"¿Cómo se paga?", k:["pago","pagar","transferencia","efectivo","tarjeta","deposito"],
+    a:"El plan se paga al inicio de cada mes. Te compartimos las formas de pago por WhatsApp al confirmar tu horario." },
+  { q:"¿Quién da las clases?", k:["maestro","profesor","teacher","quien","experiencia","ramses"],
+    a:"Ramses, fundador de TRAM English, con experiencia docente en la Universidad Autónoma del Estado de Hidalgo y certificación Cambridge B2 First (FCE)." },
+];
+const GREET = ["hola","buenas","buenos dias","buenas tardes","buenas noches","hey","que tal"];
+const THANKS = ["gracias","muchas gracias","ok","perfecto","genial"];
+const BOOK = ["agendar","agenda","cita","inscribir","inscribirme","empezar","apartar","reservar"];
+
+/* FAQ en la página */
+const faqList = document.getElementById("faq-list");
+KB.forEach((item, i) => { const d = document.createElement("details"); if (i === 0) d.open = true;
+  const s = document.createElement("summary"); s.textContent = item.q; const p = document.createElement("p"); p.textContent = item.a;
+  d.append(s, p); faqList.appendChild(d); });
+
+/* Chatbot */
+const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[¿?¡!.,]/g, " ");
+const log = document.getElementById("chat-log"), chips = document.getElementById("chips");
+function say(text, who, html){ const m = document.createElement("div"); m.className = "msg " + who; if (html) m.innerHTML = html; else m.textContent = text; log.appendChild(m); log.scrollTop = log.scrollHeight; }
+function answer(raw){
+  const t = " " + norm(raw) + " ";
+  const has = list => list.some(w => t.includes(" " + norm(w).trim() + " ") || t.includes(norm(w).trim()) && norm(w).trim().length > 4);
+  if (has(BOOK)) return { html: 'Puedes agendar tu sesión de diagnóstico gratis en la <a href="#agenda" onclick="closeChat()">sección Agenda</a>. Eliges día y hora y nos confirmas por WhatsApp.' };
+  let best = null, score = 0;
+  KB.forEach(item => { const s = item.k.filter(w => t.includes(norm(w))).length; if (s > score) { score = s; best = item; } });
+  if (best) return { text: best.a };
+  if (has(GREET)) return { text: "¡Hola! Soy el asistente de TRAM English. Pregúntame por precios, horarios, clases para empresas o cómo agendar." };
+  if (has(THANKS)) return { text: "¡Con gusto! Si quieres empezar, agenda tu sesión de diagnóstico sin costo." };
+  return { html: 'Esa pregunta mejor te la responde Ramses directamente. <a target="_blank" rel="noopener" href="' + waLink("Hola, tengo una duda: " + raw) + '">Escríbele por WhatsApp</a>.' };
+}
+function ask(text){ if (!text.trim()) return; say(text, "me"); const r = answer(text); setTimeout(() => say(r.text, "bot", r.html), 350); }
+["¿Cuánto cuesta?","¿Qué horarios hay?","¿Cómo es el plan?","Quiero agendar"].forEach(c => {
+  const b = document.createElement("button"); b.type = "button"; b.textContent = c; b.onclick = () => ask(c); chips.appendChild(b); });
+const chat = document.getElementById("chat"), fab = document.getElementById("chat-fab");
+function openChat(){ chat.hidden = false; fab.setAttribute("aria-expanded","true"); if (!log.children.length) say("¡Hola! 👋 Soy el asistente de TRAM English. ¿En qué te ayudo?", "bot"); document.getElementById("chat-text").focus(); }
+function closeChat(){ chat.hidden = true; fab.setAttribute("aria-expanded","false"); }
+fab.onclick = () => chat.hidden ? openChat() : closeChat();
+document.getElementById("chat-close").onclick = closeChat;
+document.getElementById("chat-form").addEventListener("submit", e => { e.preventDefault(); const i = document.getElementById("chat-text"); ask(i.value); i.value = ""; });
+</script>
+
+</body>
+</html>
