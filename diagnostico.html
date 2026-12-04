@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Examen de diagnóstico · TRAM English</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --bg:#F6F3E9; --surface:#FFFDF7; --ink:#1E4A7B; --fg:#1B2A3D; --muted:#5B6676;
+  --line:#E3DDCC; --accent:#36A7A1; --accent-ink:#0B2A33; --teal:#1C7C77; --teal-soft:#DCEFEC;
+  --hero-bg:#1E4A7B; --hero-fg:#F6F3E9; --hero-muted:#C2D1E2; --ok:#1E8A5A; --warn:#A0522D;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Figtree","Segoe UI",system-ui,-apple-system,sans-serif;
+  --r:14px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0D1B2C; --surface:#15263B; --ink:#E9EEF5; --fg:#E4E9F0; --muted:#9DADC0;
+  --line:#26405C; --accent:#3DBDB5; --accent-ink:#06231F; --teal:#5CCFC6; --teal-soft:#123634;
+  --hero-bg:#0A1626; --hero-fg:#F6F3E9; --hero-muted:#9DADC0; --ok:#4CC28C; --warn:#E59A6B; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0D1B2C; --surface:#15263B; --ink:#E9EEF5; --fg:#E4E9F0; --muted:#9DADC0;
+  --line:#26405C; --accent:#3DBDB5; --accent-ink:#06231F; --teal:#5CCFC6; --teal-soft:#123634;
+  --hero-bg:#0A1626; --hero-fg:#F6F3E9; --hero-muted:#9DADC0; --ok:#4CC28C; --warn:#E59A6B; color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.6;min-height:100vh;display:flex;flex-direction:column}
+h1,h2,h3{font-family:var(--display);color:var(--ink);line-height:1.15;margin:0;text-wrap:balance}
+header{background:var(--hero-bg);color:var(--hero-fg)}
+.bar{max-width:760px;margin:0 auto;padding:.8rem 1.2rem;display:flex;align-items:center;gap:.7rem}
+.bar img{width:44px;height:44px;border-radius:50%}
+.bar b{font:800 1.2rem var(--display);letter-spacing:.02em}
+.bar span{margin-left:auto;font-size:.85rem;color:var(--hero-muted)}
+main{flex:1;width:100%;max-width:760px;margin:0 auto;padding:1.6rem 1.2rem 3rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:1.6rem;margin-bottom:1.2rem}
+.muted{color:var(--muted)}
+.small{font-size:.88rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font:600 1rem var(--body);padding:.8rem 1.4rem;border-radius:999px;border:2px solid transparent;cursor:pointer;text-decoration:none;background:var(--accent);color:var(--accent-ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:transparent;border-color:var(--line);color:var(--fg)}
+.btn.wa{background:#1FAF5A;color:#fff}
+.row{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center}
+label{display:block;font-weight:600;margin:.9rem 0 .3rem}
+input,select,textarea{width:100%;font:400 1rem var(--body);padding:.7rem .8rem;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+textarea{min-height:200px;resize:vertical}
+.parts{list-style:none;padding:0;margin:1rem 0;display:grid;gap:.6rem}
+.parts li{display:flex;gap:.8rem;align-items:flex-start}
+.parts .n{flex:0 0 2rem;height:2rem;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:700 .9rem var(--display)}
+.progress{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:.4rem 0 1.2rem}
+.progress div{height:100%;background:var(--accent);width:0;transition:width .3s}
+.tag{display:inline-block;font:700 .75rem var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--teal);background:var(--teal-soft);padding:.2rem .6rem;border-radius:99px}
+.q{font:600 1.2rem var(--body);margin:1rem 0 1.1rem;color:var(--fg)}
+.passage{background:var(--bg);border-left:4px solid var(--accent);border-radius:8px;padding:1rem 1.1rem;margin:1rem 0;white-space:pre-line}
+.opts{display:grid;gap:.55rem}
+.opt{display:flex;align-items:center;gap:.7rem;text-align:left;font:500 1rem var(--body);padding:.8rem 1rem;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.opt:hover{border-color:var(--accent)}
+.opt.sel{border-color:var(--accent);background:var(--teal-soft)}
+.opt .k{flex:0 0 1.8rem;height:1.8rem;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font:700 .85rem var(--body)}
+.opt.sel .k{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.opt.idk{border-style:dashed;color:var(--muted)}
+.play{display:flex;align-items:center;gap:1rem;background:var(--bg);border-radius:12px;padding:1rem;margin:1rem 0}
+.play button{width:58px;height:58px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);font-size:1.4rem;cursor:pointer}
+.play button:disabled{opacity:.4;cursor:not-allowed}
+.nav{display:flex;justify-content:flex-end;margin-top:1.4rem}
+.big{font:800 4rem var(--display);color:var(--ink);line-height:1}
+.scale{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:1.2rem 0 .4rem;align-items:end}
+.scale div{border-radius:6px 6px 0 0;background:var(--teal-soft);color:var(--teal);font:700 .85rem var(--display);display:grid;place-items:end center;padding-bottom:.3rem}
+.scale div.on{background:var(--accent);color:var(--accent-ink)}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;padding:.5rem .4rem;border-bottom:1px solid var(--line)}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+.note{font-size:.88rem;color:var(--muted);margin-top:.6rem}
+.warn{color:var(--warn)}
+footer{text-align:center;font-size:.8rem;color:var(--muted);padding:1rem}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="bar"><a href="index.html" style="display:flex"><img src="logo.webp" alt="TRAM English"></a><b>TRAM English</b><a href="index.html" style="margin-left:auto;color:var(--hero-muted);font-size:.85rem">← Volver a la página</a></div></header>
+<main id="app"></main>
+<footer>TRAM English · Clases en línea desde Pachuca, Hidalgo · Examen alineado al Marco Común Europeo de Referencia (MCER/CEFR)</footer>
+
+<script>
+/* ===================== CONFIGURACIÓN ===================== */
+const WHATSAPP = "527711191068";   // número con 52 + 10 dígitos
+const PASS = 6;                     // aciertos (de 9) para acreditar un nivel
+const NEAR = 4;                     // aciertos (de 9) para marcar "en camino" al siguiente nivel
+const LEVELS = ["A1","A2","B1","B2","C1","C2"];
+
+/* ===================== PREGUNTAS (originales de TRAM English) =====================
+   Cada nivel tiene 9 reactivos: 6 de gramática y vocabulario, 2 de lectura y 1 de comprensión auditiva.
+   "a" es el índice de la respuesta correcta (0 = primera opción). */
+const GRAMMAR = [
+  // A1
+  {l:"A1", q:"My sister ___ a doctor.", o:["is","are","am","be"], a:0},
+  {l:"A1", q:"___ you like coffee?", o:["Do","Does","Are","Is"], a:0},
+  {l:"A1", q:"There are three ___ on the table.", o:["apple","apples","an apple","appleses"], a:1},
+  {l:"A1", q:"I get up ___ seven o'clock.", o:["at","in","on","to"], a:0},
+  {l:"A1", q:"This is Tom. ___ car is red.", o:["His","He","Him","He's"], a:0},
+  {l:"A1", q:"The opposite of \"cold\" is ___.", o:["hot","tall","new","fast"], a:0},
+  // A2
+  {l:"A2", q:"Yesterday we ___ to the cinema.", o:["go","went","gone","goes"], a:1},
+  {l:"A2", q:"My brother is ___ than me.", o:["tall","taller","tallest","more tall"], a:1},
+  {l:"A2", q:"I ___ TV when the phone rang.", o:["watched","was watching","am watching","watch"], a:1},
+  {l:"A2", q:"There's no milk. We ___ go to the supermarket.", o:["must","mustn't","can't","doesn't"], a:0},
+  {l:"A2", q:"How ___ money do you have?", o:["many","much","lot","few"], a:1},
+  {l:"A2", q:"I'm going to the ___ to buy some bread.", o:["bakery","library","pharmacy","bank"], a:0},
+  // B1
+  {l:"B1", q:"I ___ in this city since 2019.", o:["live","lived","have lived","am living"], a:2},
+  {l:"B1", q:"If it rains tomorrow, we ___ at home.", o:["stay","will stay","would stay","stayed"], a:1},
+  {l:"B1", q:"The museum ___ in 1890.", o:["built","was built","has built","is building"], a:1},
+  {l:"B1", q:"She asked me where I ___.", o:["live","lived","do live","living"], a:1},
+  {l:"B1", q:"I'm not used to ___ up so early.", o:["get","getting","got","be getting"], a:1},
+  {l:"B1", q:"Could you ___ the music down? I'm trying to study.", o:["turn","take","put","make"], a:0},
+  // B2
+  {l:"B2", q:"If I ___ about the traffic, I would have left earlier.", o:["knew","had known","have known","would know"], a:1},
+  {l:"B2", q:"By the time we arrived, the film ___.", o:["already started","had already started","has already started","was already starting"], a:1},
+  {l:"B2", q:"I'd rather you ___ smoke in here.", o:["don't","didn't","won't","not"], a:1},
+  {l:"B2", q:"She's the person ___ advice helped me the most.", o:["who","whom","whose","which"], a:2},
+  {l:"B2", q:"He denied ___ the window.", o:["to break","breaking","break","broke"], a:1},
+  {l:"B2", q:"The meeting has been ___ until next week because the manager is ill.", o:["put off","put up","put out","put on"], a:0},
+  // C1
+  {l:"C1", q:"___ had I sat down than the phone rang.", o:["No sooner","Hardly","Barely","Scarcely"], a:0},
+  {l:"C1", q:"You ___ have told me! I would have helped you.", o:["should","must","can","will"], a:0},
+  {l:"C1", q:"Were the company ___ its prices, sales would probably drop.", o:["raise","to raise","raising","raised"], a:1},
+  {l:"C1", q:"It's high time we ___ a decision.", o:["make","made","will make","have made"], a:1},
+  {l:"C1", q:"The actor ___ a lot of criticism for his comments.", o:["came in for","came up with","came across","came round to"], a:0},
+  {l:"C1", q:"The results were ___ inconclusive, so further research is needed.", o:["largely","hugely","highly","deeply"], a:0},
+  // C2
+  {l:"C2", q:"Little ___ that the decision would change her life forever.", o:["she knew","did she know","she did know","knew she"], a:1},
+  {l:"C2", q:"The board insisted that he ___ immediately.", o:["resign","resigns","resigned","would resigning"], a:0},
+  {l:"C2", q:"After months of talks, the two sides finally ___ their differences.", o:["ironed out","smoothed down","sorted through","wiped off"], a:0},
+  {l:"C2", q:"His explanation was so ___ that nobody could follow it.", o:["convoluted","concise","candid","cogent"], a:0},
+  {l:"C2", q:"The speech was full of ___: plenty of words, very little meaning.", o:["verbiage","brevity","candour","rigour"], a:0},
+  {l:"C2", q:"Not until the report was published ___ the full extent of the problem.", o:["did we realise","we realised","we did realise","realised we"], a:0},
+];
+
+const READING = [
+  {l:"A1", t:"Hi! I'm Lucía. I'm 25 and I live in Pachuca with my two cats. I work in a shop from Monday to Friday. On Saturdays I play football with my friends.",
+   qs:[{q:"Where does Lucía work?", o:["In a shop","In a school","At home","In a hospital"], a:0},
+       {q:"What does Lucía do on Saturdays?", o:["She plays football","She works","She visits her family","She goes shopping"], a:0}]},
+  {l:"A2", t:"GREEN PARK SWIMMING POOL\nOpen Monday to Saturday, 7 a.m. – 9 p.m. Closed on Sundays.\nChildren under 10 must swim with an adult.\nLessons for beginners: Tuesdays and Thursdays at 6 p.m.\nPlease bring your own towel.",
+   qs:[{q:"When can a beginner have a lesson?", o:["On Tuesday evening","On Sunday morning","On Monday at 7 a.m.","Every day"], a:0},
+       {q:"Which sentence is true?", o:["An 8-year-old child needs an adult with them","The pool gives you a towel","The pool is open on Sundays","Lessons are in the morning"], a:0}]},
+  {l:"B1", t:"Hi Marcos,\nThanks for inviting me to your birthday dinner on Friday. I'd love to come, but I've just been told I have to travel to Monterrey for work on Thursday, and I won't be back until Saturday afternoon. Could we meet on Sunday instead? I'd really like to give you your present in person. Let me know what works for you.\nBest,\nAndrea",
+   qs:[{q:"Why can't Andrea go to the dinner?", o:["She will be away for work","She is ill","She doesn't like the restaurant","She has another party"], a:0},
+       {q:"What does Andrea suggest?", o:["Meeting on Sunday","Sending the present by post","Having dinner on Thursday","Going to Monterrey together"], a:0}]},
+  {l:"B2", t:"When companies first sent employees home to work, many managers feared that productivity would collapse. In practice, the picture has been more nuanced. Studies suggest that people working remotely often complete more tasks, yet they also report feeling isolated and find it harder to switch off at the end of the day. Some firms have responded with a hybrid model, asking staff to come in two or three days a week, mainly for meetings and teamwork, while leaving focused individual work for home.",
+   qs:[{q:"What was the managers' first concern?", o:["That employees would get less work done","That employees would feel lonely","That offices would be empty","That the hybrid model would be expensive"], a:0},
+       {q:"In the hybrid model described, the office is mainly used for…", o:["working together with colleagues","quiet individual work","training new employees","technical support"], a:0}]},
+  {l:"C1", t:"The notion that we only use ten per cent of our brains has proved remarkably resilient, despite having no basis in neuroscience. Brain imaging shows that even during sleep virtually every region displays some activity. Why, then, does the myth persist? Part of its appeal lies in its flattering implication: if most of our mental capacity lies dormant, then untapped genius is merely waiting to be unlocked. It is precisely this promise that self-help authors and advertisers have been quick to exploit.",
+   qs:[{q:"The writer's main purpose is to…", o:["explain why a false belief remains popular","prove that the brain is always fully active","criticise neuroscientists","promote techniques to unlock genius"], a:0},
+       {q:"In the first sentence, \"resilient\" is closest in meaning to…", o:["hard to get rid of","easy to prove","recently discovered","scientifically accurate"], a:0}]},
+  {l:"C2", t:"Few phrases are invoked as reverently in boardrooms as \"data-driven\". Yet the expression conceals a sleight of hand. Data do not drive anything; people decide which figures to collect, which to discard and how to frame what remains. To claim that a decision was dictated by the numbers is often less a statement of rigour than an abdication of responsibility – a way of lending human judgement, with all its biases, the borrowed authority of arithmetic.",
+   qs:[{q:"The writer suggests that calling a decision \"data-driven\" can be a way to…", o:["avoid taking personal responsibility for it","show that it was carefully calculated","prove that it is free of bias","criticise people who ignore numbers"], a:0},
+       {q:"The writer's attitude is best described as…", o:["sceptical","enthusiastic","neutral","nostalgic"], a:0}]},
+];
+
+const LISTENING = [
+  {l:"A1", rate:.8,  s:"Hello, my name is David. I'm from Canada. I have one brother and two sisters.",
+   q:"How many sisters does David have?", o:["One","Two","Three","None"], a:1},
+  {l:"A2", rate:.85, s:"Attention please. The train to the airport leaves from platform four at ten fifteen. Please don't forget your ticket.",
+   q:"What time does the train leave?", o:["10:15","10:50","4:15","4:10"], a:0},
+  {l:"B1", rate:.92, s:"I was planning to drive to the coast this weekend, but my car broke down on Wednesday, so I'm taking the bus instead. It's slower, but at least I can read on the way.",
+   q:"How is the speaker going to travel?", o:["By bus","By car","By train","The speaker isn't going to travel"], a:0},
+  {l:"B2", rate:.97, s:"To be honest, I wasn't convinced by the new manager at first. She changed a lot of things very quickly. But I have to admit that the team is much more organised now, and we're finishing projects on time for the first time in years.",
+   q:"What does the speaker think about the new manager now?", o:["Positive, despite early doubts","Still negative","They never had any doubts","The team is less organised"], a:0},
+  {l:"C1", rate:1,   s:"Whilst the council insists that the new cycle lanes have reduced congestion, local shop owners argue that the loss of parking has driven customers away. What nobody seems to have done is actually gather figures on either claim.",
+   q:"What is the speaker's main point?", o:["Neither side has real evidence","The cycle lanes have reduced traffic","The shops have lost customers","The council should remove the lanes"], a:0},
+  {l:"C2", rate:1,   s:"It would be disingenuous to pretend the merger was anything other than a rescue. All the talk about a shared vision was, frankly, window dressing. One company was haemorrhaging money, and the other saw an opportunity to buy it cheaply.",
+   q:"What does the speaker imply about the merger?", o:["It was really about saving a failing company","It was a partnership of equals","It was a good example of a shared vision","It was bad for both companies"], a:0},
+];
+
+const DESCRIPTORS = {
+  "Pre-A1":"Estás empezando. Reconoces palabras y frases muy básicas. ¡Es el mejor momento para construir bases sólidas!",
+  "A1":"Usuario básico. Entiendes y usas frases cotidianas muy sencillas, te presentas y haces preguntas simples sobre temas conocidos.",
+  "A2":"Usuario básico. Te comunicas en situaciones de rutina (compras, direcciones, trabajo) y describes tu entorno y tu pasado de forma sencilla.",
+  "B1":"Usuario independiente. Te desenvuelves en la mayoría de las situaciones de viaje, hablas de temas conocidos y describes experiencias y planes.",
+  "B2":"Usuario independiente. Entiendes ideas principales de textos complejos y conversas con fluidez y naturalidad con hablantes nativos.",
+  "C1":"Usuario competente. Entiendes textos largos y exigentes, captas significados implícitos y usas el inglés con flexibilidad en el trabajo y los estudios.",
+  "C2":"Usuario competente. Entiendes prácticamente todo lo que lees y escuchas y te expresas con gran precisión y matices.",
+};
+
+/* ===================== ESTADO ===================== */
+const S = { info:{}, answers:{}, steps:[], i:0, plays:{}, writing:"" };
+const app = document.getElementById("app");
+const esc = (t) => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const lvIdx = (l) => LEVELS.indexOf(l);
+
+/* ===================== PANTALLAS ===================== */
+function intro(){
+  app.innerHTML = `
+  <div class="card">
+    <span class="tag">Diagnóstico de cortesía</span>
+    <h1 style="margin:.6rem 0 .4rem">¿Cuál es tu nivel de inglés?</h1>
+    <p class="muted">Este examen te ubica en la escala internacional del Marco Común Europeo de Referencia (A1 a C2), la misma que usa Cambridge. Dura entre 15 y 35 minutos, según tu nivel.</p>
+    <ul class="parts">
+      <li><span class="n">1</span><div><b>Gramática y vocabulario</b><br><span class="muted small">Hasta 36 preguntas que van de lo más fácil a lo más difícil.</span></div></li>
+      <li><span class="n">2</span><div><b>Lectura</b><br><span class="muted small">Textos cortos con preguntas de comprensión.</span></div></li>
+      <li><span class="n">3</span><div><b>Comprensión auditiva</b><br><span class="muted small">Audios breves. Usa audífonos o sube el volumen.</span></div></li>
+      <li><span class="n">4</span><div><b>Escritura</b> <span class="muted small">(opcional)</span><br><span class="muted small">Un texto breve sobre ti que revisará tu profesor.</span></div></li>
+    </ul>
+    <p class="small muted">Si no sabes una respuesta, elige <b>"No lo sé"</b>: es mejor que adivinar y nos da un resultado más preciso. No uses traductor ni diccionario. La parte de conversación la haremos juntos en tu sesión de diagnóstico.</p>
+  </div>
+  <div class="card">
+    <h2 style="font-size:1.3rem">Tus datos</h2>
+    <label for="nm">Nombre</label><input id="nm" autocomplete="name" placeholder="Tu nombre">
+    <label for="ag">Edad</label><input id="ag" inputmode="numeric" placeholder="Ej. 28">
+    <label for="gl">¿Para qué quieres aprender inglés?</label>
+    <select id="gl"><option>Trabajo</option><option>Escuela o universidad</option><option>Certificación (Cambridge, TOEFL, titulación…)</option><option>Viajes</option><option>Gusto personal</option><option>Otro</option></select>
+    <div class="nav"><button class="btn" id="go" disabled>Comenzar examen</button></div>
+  </div>`;
+  const nm = document.getElementById("nm"), go = document.getElementById("go");
+  nm.oninput = () => go.disabled = nm.value.trim().length < 2;
+  go.onclick = () => {
+    S.info = { name:nm.value.trim(), age:document.getElementById("ag").value.trim(), goal:document.getElementById("gl").value };
+    S.startedAt = Date.now();
+    S.steps = GRAMMAR.map((g,k)=>({part:1, id:"g"+k, l:g.l, item:g}));
+    S.i = 0; show();
+  };
+}
+
+function buildRest(){
+  // Prueba escalonada: lectura y audio llegan hasta un nivel por encima del techo de la parte 1.
+  const ceil = grammarCeiling();
+  const maxL = Math.min(LEVELS.length-1, ceil+1);
+  S.maxLevelShown = maxL;
+  READING.forEach((r,k)=>{ if(lvIdx(r.l)<=maxL) r.qs.forEach((q,j)=>S.steps.push({part:2, id:`r${k}_${j}`, l:r.l, item:q, passage:r.t})); });
+  LISTENING.forEach((s,k)=>{ if(lvIdx(s.l)<=maxL) S.steps.push({part:3, id:"s"+k, l:s.l, item:s}); });
+  S.steps.push({part:4, id:"w"});
+}
+
+function grammarCeiling(){
+  // Último nivel donde la parte 1 tuvo al menos 3/6; mínimo A1 (0).
+  let ceil = 0;
+  LEVELS.forEach((L,i)=>{ if(gScore(L)>=3) ceil = i; });
+  return ceil;
+}
+function gScore(L){ return GRAMMAR.reduce((n,g,k)=> n + (g.l===L && S.answers["g"+k]===g.a ? 1:0), 0); }
+
+function shouldStopGrammar(){
+  // Regla de corte: si dos niveles seguidos tienen 2/6 o menos, terminamos la parte 1.
+  const done = LEVELS.filter(L => GRAMMAR.filter(g=>g.l===L).every((g)=> ("g"+GRAMMAR.indexOf(g)) in S.answers));
+  if(done.length<2) return false;
+  const a = done[done.length-1], b = done[done.length-2];
+  return gScore(a)<=2 && gScore(b)<=2;
+}
+
+const PART_NAMES = {1:"Parte 1 · Gramática y vocabulario", 2:"Parte 2 · Lectura", 3:"Parte 3 · Comprensión auditiva", 4:"Parte 4 · Escritura (opcional)"};
+
+// Las opciones se muestran en orden aleatorio (fijo por pregunta durante el intento).
+const ORDERS = {};
+function order(id, n){
+  if(!ORDERS[id]){ const a=[...Array(n).keys()]; for(let i=n-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } ORDERS[id]=a; }
+  return ORDERS[id];
+}
+
+function show(){
+  const st = S.steps[S.i];
+  if(!st){ return results(); }
+  const built = S.steps.some(s=>s.part===4);
+  const total = built ? S.steps.length : GRAMMAR.length + READING.length*2 + LISTENING.length + 1;
+  const pct = Math.min(100, Math.round(S.i/Math.max(total,1)*100));
+  if(st.part===4) return writing(pct);
+  const it = st.item;
+  const keys = ["A","B","C","D"];
+  let extra = "";
+  if(st.part===2) extra = `<div class="passage">${esc(st.passage)}</div>`;
+  if(st.part===3) extra = `<div class="play"><button id="pl" aria-label="Reproducir audio">▶</button><div><b>Escucha el audio</b><br><span class="small muted" id="pc">Puedes escucharlo 2 veces.</span></div></div>`;
+  app.innerHTML = `
+  <div class="card">
+    <div class="row" style="justify-content:space-between"><span class="tag">${PART_NAMES[st.part]}</span><span class="small muted">${pct}%</span></div>
+    <div class="progress"><div style="width:${pct}%"></div></div>
+    ${st.part===1 ? '<p class="small muted" style="margin:0">Elige la opción que completa correctamente la frase.</p>' : ''}
+    ${extra}
+    <p class="q">${esc(it.q)}</p>
+    <div class="opts">
+      ${order(st.id, it.o.length).map((k,pos)=>`<button class="opt" data-k="${k}"><span class="k">${keys[pos]}</span>${esc(it.o[k])}</button>`).join("")}
+      <button class="opt idk" data-k="-1"><span class="k">?</span>No lo sé</button>
+    </div>
+    <div class="nav"><button class="btn" id="nx" disabled>Siguiente</button></div>
+  </div>`;
+  let sel = null;
+  app.querySelectorAll(".opt").forEach(b => b.onclick = () => {
+    app.querySelectorAll(".opt").forEach(x=>x.classList.remove("sel"));
+    b.classList.add("sel"); sel = +b.dataset.k; document.getElementById("nx").disabled = false;
+  });
+  if(st.part===3) setupAudio(st);
+  document.getElementById("nx").onclick = () => {
+    if(window.speechSynthesis) speechSynthesis.cancel();
+    S.answers[st.id] = sel;
+    S.i++;
+    const next = S.steps[S.i];
+    if(st.part===1 && (!next || next.part!==1 || shouldStopGrammar())){
+      S.steps = S.steps.slice(0, S.i); buildRest();
+    }
+    show(); window.scrollTo(0,0);
+  };
+}
+
+let VOICE = null;
+function pickVoice(){
+  if(!window.speechSynthesis) return;
+  const vs = speechSynthesis.getVoices().filter(v=>/^en[-_]/i.test(v.lang));
+  VOICE = vs.find(v=>/en[-_]GB/i.test(v.lang) && /natural|google|online/i.test(v.name))
+       || vs.find(v=>/en[-_](US|GB)/i.test(v.lang) && /natural|google|online/i.test(v.name))
+       || vs.find(v=>/en[-_](GB|US)/i.test(v.lang)) || vs[0] || null;
+}
+if(window.speechSynthesis){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+
+function setupAudio(st){
+  const btn = document.getElementById("pl"), pc = document.getElementById("pc");
+  if(!window.speechSynthesis){ pc.innerHTML = '<span class="warn">Tu navegador no puede reproducir el audio. Elige "No lo sé" y continúa; lo revisaremos en la sesión.</span>'; btn.disabled = true; return; }
+  S.plays[st.id] = S.plays[st.id] || 0;
+  const upd = () => { const left = 2 - S.plays[st.id]; pc.textContent = left>0 ? `Te quedan ${left} reproducción${left>1?"es":""}.` : "Ya usaste tus 2 reproducciones."; btn.disabled = left<=0; };
+  upd();
+  btn.onclick = () => {
+    if(S.plays[st.id]>=2) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(st.item.s);
+    u.lang = VOICE ? VOICE.lang : "en-GB"; if(VOICE) u.voice = VOICE; u.rate = st.item.rate;
+    btn.disabled = true; btn.textContent = "♪";
+    u.onend = u.onerror = () => { btn.textContent = "▶"; upd(); };
+    S.plays[st.id]++; speechSynthesis.speak(u);
+  };
+}
+
+function writing(pct){
+  app.innerHTML = `
+  <div class="card">
+    <div class="row" style="justify-content:space-between"><span class="tag">${PART_NAMES[4]}</span><span class="small muted">${pct}%</span></div>
+    <div class="progress"><div style="width:${pct}%"></div></div>
+    <p class="q">Write about yourself in English (40–150 words).</p>
+    <p class="muted small" style="margin-top:-.6rem">Escribe sobre ti en inglés: quién eres, a qué te dedicas, por qué quieres aprender inglés y qué planes tienes para el futuro. Escribe hasta donde puedas, sin traductor. Si prefieres no escribir, deja el espacio vacío.</p>
+    <textarea id="wt" placeholder="My name is…"></textarea>
+    <p class="small muted" id="wc">0 palabras</p>
+    <div class="nav"><button class="btn" id="nx">Ver mi resultado</button></div>
+  </div>`;
+  const wt = document.getElementById("wt");
+  wt.oninput = () => { document.getElementById("wc").textContent = (wt.value.trim().match(/\S+/g)||[]).length + " palabras"; };
+  document.getElementById("nx").onclick = () => { S.writing = wt.value.trim(); S.i++; results(); window.scrollTo(0,0); };
+}
+
+/* ===================== CALIFICACIÓN ===================== */
+function score(){
+  const per = {}; LEVELS.forEach(L=>per[L]={g:0,r:0,s:0,tot:0});
+  const sec = {g:[0,GRAMMAR.length], r:[0,READING.length*2], s:[0,LISTENING.length]};
+  GRAMMAR.forEach((g,k)=>{ if(S.answers["g"+k]===g.a){ per[g.l].g++; sec.g[0]++; } });
+  READING.forEach((r,k)=> r.qs.forEach((q,j)=>{ if(S.answers[`r${k}_${j}`]===q.a){ per[r.l].r++; sec.r[0]++; } }));
+  LISTENING.forEach((s,k)=>{ if(S.answers["s"+k]===s.a){ per[s.l].s++; sec.s[0]++; } });
+  LEVELS.forEach(L=> per[L].tot = per[L].g + per[L].r + per[L].s);
+  // Nivel = último nivel acreditado de forma consecutiva desde A1 (≥ PASS de 9).
+  let lvl = -1;
+  for(let i=0;i<LEVELS.length;i++){ if(per[LEVELS[i]].tot>=PASS) lvl=i; else break; }
+  const name = lvl<0 ? "Pre-A1" : LEVELS[lvl];
+  const nextL = LEVELS[lvl+1];
+  const near = nextL && per[nextL].tot>=NEAR;
+  const total = sec.g[0]+sec.r[0]+sec.s[0];
+  return {per, sec, lvl, name, near, nextL, total};
+}
+
+function results(){
+  const R = score();
+  const mins = Math.max(1, Math.round((Date.now()-S.startedAt)/60000));
+  const label = R.name + (R.near ? ` (en camino a ${R.nextL})` : "");
+  const bars = ["Pre-A1",...LEVELS].map((L,i)=>`<div class="${(i-1)<=R.lvl?'on':''}" style="height:${30+i*14}px">${L.replace("Pre-","pre ")}</div>`).join("");
+  const words = (S.writing.match(/\S+/g)||[]).length;
+  app.innerHTML = `
+  <div class="card" style="text-align:center">
+    <span class="tag">Resultado preliminar</span>
+    <p class="muted" style="margin:.8rem 0 .2rem">${esc(S.info.name)}, tu nivel estimado es</p>
+    <div class="big">${esc(R.name)}</div>
+    ${R.near ? `<p style="margin:.3rem 0 0;color:var(--teal);font-weight:600">en camino a ${R.nextL}</p>` : ""}
+    <div class="scale">${bars}</div>
+    <p style="margin-top:1rem">${DESCRIPTORS[R.name]}</p>
+  </div>
+  <div class="card">
+    <h2 style="font-size:1.2rem;margin-bottom:.6rem">Tu desglose</h2>
+    <table>
+      <tr><th>Sección</th><th class="num" style="text-align:right">Aciertos</th></tr>
+      <tr><td>Gramática y vocabulario</td><td class="num">${R.sec.g[0]} / ${R.sec.g[1]}</td></tr>
+      <tr><td>Lectura</td><td class="num">${R.sec.r[0]} / ${R.sec.r[1]}</td></tr>
+      <tr><td>Comprensión auditiva</td><td class="num">${R.sec.s[0]} / ${R.sec.s[1]}</td></tr>
+      <tr><td>Escritura</td><td class="num">${words ? words+" palabras (la revisa tu profesor)" : "No respondida"}</td></tr>
+    </table>
+    <p class="note">Este resultado es preliminar. Tu nivel final lo confirmamos en la sesión de diagnóstico, donde evaluamos tu conversación y tu escritura.</p>
+  </div>
+  <div class="card" style="text-align:center">
+    <h2 style="font-size:1.25rem">Último paso: envía tu resultado</h2>
+    <p class="muted">Mándalo por WhatsApp para agendar tu sesión de diagnóstico de cortesía y armar tu plan.</p>
+    <a class="btn wa" id="wa" target="_blank" rel="noopener">Enviar resultado por WhatsApp</a>
+  </div>`;
+  const perLine = LEVELS.map(L=>`${L} ${R.per[L].tot}/9`).join(" · ");
+  const msg = [
+    "Hola, terminé el examen de diagnóstico de TRAM English.",
+    `Nombre: ${S.info.name}`,
+    S.info.age ? `Edad: ${S.info.age}` : null,
+    `Objetivo: ${S.info.goal}`,
+    `Nivel estimado: ${label}`,
+    `Gramática/vocabulario ${R.sec.g[0]}/${R.sec.g[1]} · Lectura ${R.sec.r[0]}/${R.sec.r[1]} · Audio ${R.sec.s[0]}/${R.sec.s[1]}`,
+    `Por nivel: ${perLine}`,
+    `Tiempo: ${mins} min`,
+    S.writing ? `Escritura (${words} palabras):\n${S.writing.slice(0,1200)}` : "Escritura: no respondida",
+  ].filter(Boolean).join("\n");
+  document.getElementById("wa").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg);
+}
+
+intro();
+</script>
+</body>
+</html>
