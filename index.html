@@ -78,6 +78,7 @@ section{padding-block:4.5rem}
 .mode.featured{border:2px solid var(--accent)}
 .tag{align-self:flex-start;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--teal-soft);color:var(--teal);padding:.25rem .6rem;border-radius:999px}
 .note{font-size:.85rem;color:var(--muted);margin-top:1rem}
+.promo{display:inline-block;margin-top:.9rem;padding:.55rem .9rem;border-radius:10px;background:rgba(54,167,161,.12);border:1px solid rgba(54,167,161,.45);font-size:.95rem}
 
 /* Método + niveles */
 .method{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
@@ -216,19 +217,20 @@ footer a{color:var(--hero-fg)}
       <div class="eyebrow">Planes</div>
       <h2>Elige cómo quieres aprender</h2>
       <p>Todos los planes son mensuales: 8 clases de 2 horas, 16 horas en total. Cambia de modalidad al terminar tu mes si lo necesitas.</p>
+      <p class="promo"><strong>Precios de apertura:</strong> promoción válida hasta el 31 de enero de 2027. Después aplica el precio regular.</p>
     </div>
     <div class="modes">
       <article class="mode featured">
         <span class="tag">1 a 1</span>
         <h3>Individual</h3>
         <div class="price">$3,200 <small>MXN / mes</small></div>
-        <ul><li>$200 MXN por hora</li><li>Clases 100% enfocadas en ti</li><li>Ritmo y temas según tu objetivo</li></ul>
+        <ul><li>$200 MXN por hora (precio de apertura)</li><li>Clases 100% enfocadas en ti</li><li>Ritmo y temas según tu objetivo</li></ul>
       </article>
       <article class="mode">
         <span class="tag">10% menos</span>
         <h3>Grupal</h3>
         <div class="price">$2,880 <small>MXN / persona / mes</small></div>
-        <ul><li>$180 MXN por hora</li><li>Más conversación y práctica</li><li>Sujeto a disponibilidad de grupo</li></ul>
+        <ul><li>$180 MXN por hora (precio de apertura)</li><li>Más conversación y práctica</li><li>Sujeto a disponibilidad de grupo</li></ul>
       </article>
       <article class="mode">
         <span class="tag">Personas morales</span>
@@ -443,7 +445,7 @@ document.getElementById("book").addEventListener("submit", (e) => {
 /* ---- Base de conocimiento (FAQ + chatbot) ---- */
 const KB = [
   { q:"¿Cuánto cuestan las clases?", k:["precio","costo","cuesta","cuanto","cobran","tarifa","mensualidad"],
-    a:"El plan individual cuesta " + PRECIO_IND + " y el grupal " + PRECIO_GRP + ". Cada plan incluye 8 clases de 2 horas al mes." },
+    a:"El plan individual cuesta " + PRECIO_IND + " y el grupal " + PRECIO_GRP + ". Cada plan incluye 8 clases de 2 horas al mes. Son precios de apertura, válidos hasta el 31 de enero de 2027; después aplica el precio regular." },
   { q:"¿Cómo funciona el plan mensual?", k:["plan","mes","mensual","semana","horas","duracion","dura","clases","intensivo"],
     a:"Cada plan dura un mes: 2 clases intensivas por semana de 2 horas cada una, en total 8 clases y 16 horas. Al cierre del mes revisamos tu avance." },
   { q:"¿Qué diferencia hay entre individual y grupal?", k:["individual","grupal","grupo","personas","solo","pareja","amigos"],
