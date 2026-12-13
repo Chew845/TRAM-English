@@ -305,28 +305,29 @@ footer a{color:var(--hero-fg)}
         <p class="sub">Con esto preparamos tu sesión.</p>
         <form id="book" novalidate>
           <div class="row2">
-            <label for="f-name">Nombre<input id="f-name" name="name" autocomplete="name" value="Mariana López"></label>
-            <label for="f-phone">WhatsApp<input id="f-phone" name="phone" inputmode="tel" autocomplete="tel" value="771 123 4567"></label>
+            <label for="f-name">Nombre<input id="f-name" name="name" autocomplete="name" placeholder="Tu nombre"></label>
+            <label for="f-phone">WhatsApp<input id="f-phone" name="phone" inputmode="tel" autocomplete="tel" placeholder="10 dígitos"></label>
           </div>
           <div class="row2">
             <label for="f-mode">Modalidad
               <select id="f-mode" name="mode"><option>Individual</option><option>Grupal</option></select>
             </label>
             <label for="f-profile">Perfil
-              <select id="f-profile" name="profile"><option>Niño/a</option><option>Adolescente</option><option selected>Adulto</option></select>
+              <select id="f-profile" name="profile"><option>Niño/a</option><option>Adolescente</option><option>Adulto</option></select>
             </label>
           </div>
           <div class="row2">
             <label for="f-level">Nivel aproximado
-              <select id="f-level" name="level"><option>No sé</option><option>Principiante (A1–A2)</option><option selected>Intermedio (B1–B2)</option><option>Avanzado (C1–C2)</option></select>
+              <select id="f-level" name="level"><option>No sé</option><option>Principiante (A1–A2)</option><option>Intermedio (B1–B2)</option><option>Avanzado (C1–C2)</option></select>
             </label>
             <label for="f-where">Horario de clases que prefieres
-              <select id="f-where" name="where"><option>5 a 7 pm</option><option selected>7 a 9 pm</option></select>
+              <select id="f-where" name="where"><option>5 a 7 pm</option><option>7 a 9 pm</option></select>
             </label>
           </div>
           <label for="f-goal">¿Para qué quieres aprender inglés?
-            <textarea id="f-goal" name="goal">Necesito hablar con clientes en inglés en mi trabajo.</textarea>
+            <textarea id="f-goal" name="goal" placeholder="Ejemplo: hablar con clientes en mi trabajo"></textarea>
           </label>
+          <p class="form-msg">TRAM English, a cargo de Ramses Chew López, con domicilio en Pachuca de Soto, Hidalgo, México, usa tus datos de contacto y sobre tu curso para atenderte, agendar tu diagnóstico, enviarte la propuesta y darle seguimiento. Para limitar su uso escribe a ramseschew@gmail.com. <a href="privacidad.html" target="_blank">Aviso de privacidad</a>.</p>
           <button class="btn btn-primary" type="submit">Solicitar cita</button>
           <p class="form-msg" id="form-msg" aria-live="polite"></p>
         </form>
@@ -358,7 +359,7 @@ footer a{color:var(--hero-fg)}
 <footer>
   <div class="wrap">
     <div style="display:flex;gap:.8rem;align-items:center"><img class="logo-img" src="logo.webp" alt="" width="52" height="52"><div><b style="color:var(--hero-fg);font-family:var(--display)">TRAM English</b><br>Clases en línea desde Pachuca, Hidalgo</div></div>
-    <div>Instagram: <a href="https://www.instagram.com/tram_english/" target="_blank" rel="noopener">@tram_english</a><br>WhatsApp: <span id="foot-wa"></span></div>
+    <div>Instagram: <a href="https://www.instagram.com/tram_english/" target="_blank" rel="noopener">@tram_english</a><br>WhatsApp: <span id="foot-wa"></span><br><a href="privacidad.html">Aviso de privacidad</a></div>
   </div>
 </footer>
 
@@ -377,6 +378,7 @@ const WHATSAPP_VISIBLE = "771 119 1068";    // como se muestra en la página
 const PRECIO_IND = "$3,200 MXN al mes ($200 la hora)", PRECIO_GRP = "$2,880 MXN por persona al mes ($180 la hora)";
 const HORARIO = ["17:00","19:00"];          // horas de inicio de la sesión de diagnóstico
 const DIAS_ABIERTOS = [1,2,3,4];            // 1 = lunes ... 4 = jueves
+const LEADS_URL = "https://script.google.com/macros/s/AKfycbxn6qDkkX6LdzS9FNrWmDsJe5RC4AqjM7aauIP8bLBZHPP9ZbE4hyZ6mCeJoLcUlacK/exec";                       // URL /exec de tu Google Apps Script (registro de prospectos)
 /* ======================================= */
 
 const waLink = (txt) => "https://wa.me/" + WHATSAPP + (txt ? "?text=" + encodeURIComponent(txt) : "");
@@ -451,7 +453,7 @@ const KB = [
   { q:"¿Qué diferencia hay entre individual y grupal?", k:["individual","grupal","grupo","personas","solo","pareja","amigos"],
     a:"En individual la clase es solo para ti y avanza a tu ritmo. La grupal es 10% más barata, tiene más práctica de conversación y se abre cuando hay disponibilidad de grupo." },
   { q:"¿Dan capacitación a empresas?", k:["empresa","empresas","negocio","trabajadores","empleados","capacitacion","corporativo","factura","moral","dc3","dc-3"],
-    a:"Muy pronto tendremos capacitación en inglés para empresas. Si te interesa, escríbenos por WhatsApp y te avisamos en cuanto esté disponible." },
+    a:"Muy pronto tendremos capacitación en inglés para empresas. Si te interesa, déjanos tus datos en el chat y te avisamos en cuanto esté disponible." },
   { q:"¿Para qué edades son las clases?", k:["edad","niño","niños","niña","hijo","hija","adolescente","adulto","mayor","años"],
     a:"Para todas las edades: niños, adolescentes, universitarios y adultos. El material y la forma de dar clase cambian según la edad y el objetivo." },
   { q:"¿Necesito saber mi nivel antes de empezar?", k:["nivel","examen","diagnostico","basico","principiante","intermedio","avanzado","prueba","muestra","gratis","cortesia"],
@@ -459,7 +461,7 @@ const KB = [
   { q:"¿Las clases son en línea o presenciales?", k:["linea","online","zoom","meet","presencial","donde","ubicacion","direccion","pachuca","lugar"],
     a:"Todas las clases son en línea, así que puedes tomarlas desde cualquier lugar." },
   { q:"¿Qué horarios tienen?", k:["horario","horarios","hora","dias","tarde","noche","sabado","domingo","fin de semana","viernes"],
-    a:"Hay dos horarios: de 5 a 7 pm o de 7 a 9 pm. Las clases son de lunes a jueves y los dos días los acordamos contigo según tu disponibilidad. Si necesitas otro día, escríbenos por WhatsApp y lo revisamos." },
+    a:"Hay dos horarios: de 5 a 7 pm o de 7 a 9 pm. Las clases son de lunes a jueves y los dos días los acordamos contigo según tu disponibilidad. Si necesitas otro día, déjanos tus datos en el chat y lo revisamos." },
   { q:"¿Qué material usan?", k:["material","libro","libros","metodologia","metodo","como enseñan"],
     a:"El material lo preparamos según tu perfil y objetivo: inglés para el trabajo, para la escuela, para viajar, para un examen o para conversar. No tienes que comprar libros aparte." },
   { q:"¿Preparan para exámenes como Cambridge o TOEFL?", k:["certificacion","certificado","toefl","cambridge","fce","first","ielts","toeic","titulacion","constancia"],
@@ -471,7 +473,6 @@ const KB = [
 ];
 const GREET = ["hola","buenas","buenos dias","buenas tardes","buenas noches","hey","que tal"];
 const THANKS = ["gracias","muchas gracias","ok","perfecto","genial"];
-const BOOK = ["agendar","agenda","cita","inscribir","inscribirme","empezar","apartar","reservar"];
 
 /* FAQ en la página */
 const faqList = document.getElementById("faq-list");
@@ -483,20 +484,103 @@ KB.forEach((item, i) => { const d = document.createElement("details"); if (i ===
 const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[¿?¡!.,]/g, " ");
 const log = document.getElementById("chat-log"), chips = document.getElementById("chips");
 function say(text, who, html){ const m = document.createElement("div"); m.className = "msg " + who; if (html) m.innerHTML = html; else m.textContent = text; log.appendChild(m); log.scrollTop = log.scrollHeight; }
-function answer(raw){
-  const t = " " + norm(raw) + " ";
-  const has = list => list.some(w => t.includes(" " + norm(w).trim() + " ") || t.includes(norm(w).trim()) && norm(w).trim().length > 4);
-  if (has(BOOK)) return { html: 'Puedes agendar tu sesión de diagnóstico gratis en la <a href="#agenda" onclick="closeChat()">sección Agenda</a>. Eliges día y hora y nos confirmas por WhatsApp.' };
+/* Respuestas y registro del chat */
+const lead = { id: Date.now().toString(36) + Math.random().toString(36).slice(2,6), nombre:"", whatsapp:"", objetivo:"", modalidad:"", diagnostico:"", notas:[] };
+let step = null, wantsCourse = false, offered = false;
+const DEFAULT_CHIPS = ["¿Cuánto cuesta?","¿Qué horarios hay?","¿Cómo es el plan?","Quiero mi diagnóstico","Confirmar curso"];
+function setChips(list){ chips.innerHTML = ""; list.forEach(c => { const b = document.createElement("button"); b.type = "button"; b.textContent = c; b.onclick = () => ask(c); chips.appendChild(b); }); }
+const bot = (text, html) => setTimeout(() => say(text, "bot", html), 350);
+
+const STEPS = {
+  nombre:     { q:"¿Cuál es tu nombre? (Si las clases son para un menor, escribe los datos del padre, madre o tutor.)", chips:["Cancelar"] },
+  whatsapp:   { q:"¿A qué número de WhatsApp te contactamos? (10 dígitos)", chips:["Cancelar"] },
+  objetivo:   { q:"¿Qué te gustaría lograr con el inglés?", chips:["Trabajo","Escuela","Viajes","Examen","Conversación"] },
+  modalidad:  { q:"¿Te interesa clase individual o grupal?", chips:["Individual","Grupal","No sé aún"] },
+  diagnostico:{ q:"¿Qué día y hora te acomodan para tu diagnóstico gratis?", chips: days.slice(0,4).flatMap(d => HORARIO.map(h => fmtDay(d) + ", " + h + " h")) },
+};
+function nextStep(){
+  step = Object.keys(STEPS).find(k => !lead[k] && !(wantsCourse && k === "diagnostico")) || null;
+  if (step) { setChips(STEPS[step].chips); bot(STEPS[step].q); } else finish();
+}
+function startCapture(course){
+  wantsCourse = course; offered = true;
+  if (course) lead.notas.push("Quiere confirmar el curso");
+  if (!lead.nombre) bot("Antes de proponerte un curso hacemos un diagnóstico gratis para conocer tu nivel y para qué necesitas el inglés.");
+  if (!lead.nombre) bot("", 'TRAM English, a cargo de Ramses Chew López, con domicilio en Pachuca de Soto, Hidalgo, México, usa tus datos de contacto y sobre tu curso para atenderte, agendar tu diagnóstico, enviarte la propuesta y darle seguimiento. Para limitar su uso escribe a ramseschew@gmail.com. <a href="privacidad.html" target="_blank">Aviso de privacidad</a>.');
+  setTimeout(nextStep, 50);
+}
+function save(){
+  if (!LEADS_URL) return Promise.reject(new Error("sin registro"));
+  const body = JSON.stringify(Object.assign({}, lead, { notas: [...new Set(lead.notas)].join(" | ") }));
+  return fetch(LEADS_URL, { method:"POST", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body, keepalive:true })
+    .then(r => r.json()).then(r => { if (!r.ok) throw new Error("registro"); });
+}
+function summary(intro){
+  return [intro, "Nombre: " + lead.nombre, "WhatsApp: " + lead.whatsapp, "Objetivo: " + lead.objetivo,
+    "Modalidad: " + lead.modalidad, lead.diagnostico ? "Diagnóstico: " + lead.diagnostico : ""].filter(Boolean).join("\n");
+}
+function waButton(text, label){ return '<a target="_blank" rel="noopener" href="' + waLink(text) + '">' + label + '</a>'; }
+function finish(){
+  step = null; setChips(DEFAULT_CHIPS);
+  const course = wantsCourse; wantsCourse = false;
+  const precios = "Plan de un mes, 8 sesiones (2 por semana) con material adaptado a tu objetivo: individual " + PRECIO_IND + " o grupal (3 a 5 personas) " + PRECIO_GRP + ". Oferta de apertura válida hasta el 31 de enero de 2027.";
+  const saved = save();
+  if (course) {
+    bot(precios);
+    setTimeout(() => say("", "bot", "Para confirmar tu curso y ver los últimos detalles, " + waButton(summary("Hola, quiero confirmar mi curso en TRAM English."), "escríbele a Ramses por WhatsApp") + "."), 700);
+    saved.catch(() => {});
+    return;
+  }
+  saved.then(() => {
+    bot("¡Listo, " + lead.nombre + "! Registré tus datos y Ramses te contactará para confirmar tu diagnóstico.");
+    setTimeout(() => say(precios + " Cuando quieras apartar tu lugar, toca «Confirmar curso».", "bot"), 700);
+  }).catch(() => {
+    bot("", "No pude guardar tus datos. " + waButton(summary("Hola, quiero agendar mi diagnóstico en TRAM English."), "Envíalos por WhatsApp") + " para no perder tu lugar.");
+  });
+}
+function faq(t){
   let best = null, score = 0;
   KB.forEach(item => { const s = item.k.filter(w => t.includes(norm(w))).length; if (s > score) { score = s; best = item; } });
-  if (best) return { text: best.a };
-  if (has(GREET)) return { text: "¡Hola! Soy el asistente de TRAM English. Pregúntame por precios, horarios, clases para empresas o cómo agendar." };
-  if (has(THANKS)) return { text: "¡Con gusto! Si quieres empezar, agenda tu sesión de diagnóstico sin costo." };
-  return { html: 'Esa pregunta mejor te la responde Ramses directamente. <a target="_blank" rel="noopener" href="' + waLink("Hola, tengo una duda: " + raw) + '">Escríbele por WhatsApp</a>.' };
+  return best;
 }
-function ask(text){ if (!text.trim()) return; say(text, "me"); const r = answer(text); setTimeout(() => say(r.text, "bot", r.html), 350); }
-["¿Cuánto cuesta?","¿Qué horarios hay?","¿Cómo es el plan?","Quiero agendar"].forEach(c => {
-  const b = document.createElement("button"); b.type = "button"; b.textContent = c; b.onclick = () => ask(c); chips.appendChild(b); });
+function ask(text){
+  if (!text.trim()) return;
+  say(text, "me");
+  const t = " " + norm(text) + " ";
+  const has = list => list.some(w => t.includes(" " + norm(w).trim() + " ") || norm(w).trim().length > 4 && t.includes(norm(w).trim()));
+
+  if (step) {
+    if (t.trim() === "cancelar") { step = null; wantsCourse = false; setChips(DEFAULT_CHIPS); return bot("Sin problema. ¿Tienes otra pregunta?"); }
+    if (text.includes("?")) { const k = faq(t); if (!k) lead.notas.push("Pregunta: " + text.slice(0,200));
+      bot(k ? k.a : "Anoté tu pregunta para que Ramses te la responda."); setTimeout(() => say(STEPS[step].q, "bot"), 700); return; }
+    if (step === "whatsapp") {
+      const n = text.replace(/\D/g,"");
+      if (n.length !== 10 && !(n.length === 12 && n.startsWith("52"))) return bot("Necesito un número de 10 dígitos, por ejemplo el de tu WhatsApp con lada.");
+      lead.whatsapp = n.slice(-10);
+      save().catch(() => {});   // se guarda desde aquí, aunque no termine la conversación
+    } else lead[step] = text.trim().slice(0,200);
+    return nextStep();
+  }
+
+  if (has(["confirmar","inscribir","inscribirme","apartar","reservar","quiero el curso","tomar el curso","pagar mi curso"])) return startCapture(true);
+  if (has(["diagnostico","agendar","agenda","cita","empezar","me interesa","informes","quiero clases"])) {
+    if (lead.nombre && lead.diagnostico) return bot("Ya tengo tus datos. Si quieres apartar tu lugar, toca «Confirmar curso».");
+    return startCapture(false);
+  }
+  const k = faq(t);
+  if (k) {
+    bot(k.a);
+    if (!offered) { offered = true; setTimeout(() => say("¿Quieres tu diagnóstico gratis? Toca «Quiero mi diagnóstico» y te registro.", "bot"), 900); }
+    return;
+  }
+  if (has(GREET)) return bot("¡Hola! Gracias por escribir a TRAM English 👋 Puedo resolver dudas de precios, horarios y clases, o registrarte para tu diagnóstico gratis.");
+  if (has(THANKS)) return bot("¡Con gusto! Aquí estoy si tienes otra duda.");
+  lead.notas.push("Pregunta: " + text.slice(0,200));
+  if (lead.whatsapp) { save().catch(() => {}); return bot("Anoté tu pregunta para que Ramses te la responda."); }
+  bot("Esa pregunta mejor te la responde Ramses. Déjame tus datos y te contacta.");
+  setTimeout(() => startCapture(false), 500);
+}
+setChips(DEFAULT_CHIPS);
 const chat = document.getElementById("chat"), fab = document.getElementById("chat-fab");
 function openChat(){ chat.hidden = false; fab.setAttribute("aria-expanded","true"); if (!log.children.length) say("¡Hola! 👋 Soy el asistente de TRAM English. ¿En qué te ayudo?", "bot"); document.getElementById("chat-text").focus(); }
 function closeChat(){ chat.hidden = true; fab.setAttribute("aria-expanded","false"); }
